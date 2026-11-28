@@ -1,0 +1,11 @@
+{
+  "schema": "r29c-pfc-variants-v1",
+  "population_grid": [32, 64],
+  "persistence_grid": [0.0, 0.25, 0.5],
+  "coverage_policy": "clip_to_fis_domains_then_nearest_rule_support_at_antecedent_floor; preserve_component_sign; tie_by_source_rule_index",
+  "coverage_antecedent_floor": 0.25,
+  "coverage_output_area_floor": 0.1,
+  "common_signal_limit": 70.0,
+  "reliability_floor": 0.0,
+  "reliability_ceiling": 1.0
+}

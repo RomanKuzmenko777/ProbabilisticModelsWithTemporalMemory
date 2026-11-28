@@ -1,0 +1,69 @@
+{
+  "schema": "tank-49rule-nominal-validation-v1",
+  "candidate": {
+    "id": "reservoir_49_rule_nominal_feedforward_candidate",
+    "fis_path": "source_materials/Reservoir49RuleNominalFeedforwardCandidate.fis",
+    "fis_sha256": "820add0eef94ab8b53853fc858cd5b3fa6febc7b7cb32de8f4a7d3517c3bd357",
+    "parent_fis_path": "source_materials/RobotSimulationUpdatedRulesV14.fis",
+    "parent_fis_sha256": "989ae6b356a589d869dd4b38141da9496eecc7d6be10c060df94db57748c90dc",
+    "semantic_table_axis_order": ["nHigh", "nMedium", "nLow", "None", "pLow", "pMedium", "pHigh"],
+    "semantic_index_map": {"nHigh": -3, "nMedium": -2, "nLow": -1, "None": 0, "pLow": 1, "pMedium": 2, "pHigh": 3},
+    "rule_consequent_index": "clip(i_error - i_level_rate, -3, 3)",
+    "inputs": {"error": "unchanged plant observation e=clip((target-delayed_measured_level)/0.65,-1,1); Speed=85*e", "level_rate": "unchanged plant observation r=clip(v/0.8,-1,1); Acceleration=120*r", "Angle": "Angle=-45*r; wildcard in every rule and retained for FIS interface compatibility"},
+    "rules_sha256": "77000961d20838c4e3945c6611bc1b3af3406c9e53f8b105054458f4de4cbe56"
+  },
+  "plant_and_signal": {
+    "target": 0.65,
+    "initial_states": [0.0, 0.65],
+    "dt_seconds": 0.1,
+    "steps": 600,
+    "horizon_seconds": 60.0,
+    "observation_error_delay_steps": 2,
+    "plant_command_delay_steps": 7,
+    "sensor_noise_std": 0.0,
+    "sensor_outlier_probability": 0.0,
+    "sensor_outlier_magnitude": 0.0,
+    "disturbance_amplitude": 0.0,
+    "gain": 1.0,
+    "effectiveness_loss": 0.0,
+    "random_seed": 0,
+    "plant": "unchanged fast.ScreeningPlant nonlinear_tank dynamics"
+  },
+  "nominal_feedforward": {
+    "formula": "u_ff=(0.32*sqrt(target)/0.9)^2",
+    "normalized_command": 0.08217283950617285,
+    "controller_units_command": 6.984691358024692,
+    "composition": "after each method's correction and any play stage, add 85*u_ff; saturate to [0,85]; use same common conditioner; normalize c/85",
+    "controller_play": {"alpha": 0.75, "deadband": 1.5, "applies_to": ["full_dynamic", "stationary_banks_same_play", "it2_same_play"], "not_applied_to": ["it2_bare", "type1_mamdani", "tsk_scale_0.8"]}
+  },
+  "methods": [
+    {"id": "full_dynamic", "implementation": "unchanged MeanFieldAlpha75PlayPFCController with candidate profile injected on instance"},
+    {"id": "stationary_banks_same_play", "implementation": "unchanged StationaryReadinessController with candidate profile injected on instance"},
+    {"id": "it2_bare", "implementation": "unchanged Wave12 IT2 Mamdani, FOU width 0.05, candidate profile"},
+    {"id": "it2_same_play", "implementation": "unchanged Wave12 IT2 Mamdani, FOU width 0.05, candidate profile, same play operator"},
+    {"id": "type1_mamdani", "implementation": "unchanged Type-1 Mamdani comparator with candidate profile"},
+    {"id": "tsk_scale_0.8", "implementation": "unchanged zero-order TSK with candidate profile and existing output scale 0.8"}
+  ],
+  "bounded_diagnostics": {
+    "closed_loop_runs": 12,
+    "arms": 6,
+    "initial_conditions_per_arm": [0.0, 0.65],
+    "operator_fixed_input": {"raw_error": 0.0, "raw_rate": 0.0},
+    "warmed_input_histories": [
+      {"name": "positive_approach", "steps": 10, "error": 0.5, "rate": 0.2},
+      {"name": "negative_approach", "steps": 10, "error": -0.5, "rate": -0.2}
+    ],
+    "separate_equilibrium_oracle": "initialize plant at target, observation history at target, plant command history filled with u_ff, command conditioner previous value at 85*u_ff; advance time index past L-step startup gate and verify one-step target balance"
+  },
+  "advancement_gate_frozen_before_results": {
+    "applies_to": "full_dynamic on both x0=0 and x0=0.65 nominal runs",
+    "all_recorded_values_finite": true,
+    "latent_out_of_range_updates": 0,
+    "final_band_half_width": 0.05,
+    "final_100_states_within_target_plus_minus_0.05": true,
+    "boundary_touch_is_clipping": false,
+    "note": "diagnostic prerequisite only; not a stability theorem"
+  },
+  "shared_conditioner": {"command_min": -85.0, "command_max": 85.0, "rate_limit_per_second": 10.0, "dt_seconds": 0.1},
+  "scope": "Nominal bounded diagnostics only. No tuning, noisy/disturbed multi-case series, or source-controller modifications without a separate review gate."
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "r24-engineering-simulation-v1",
+  "name": "r24_normalized_longitudinal_core",
+  "profile_class": "engineering_normalized_not_author_robot",
+  "provenance": {
+    "fis_profile": "supplied_fis_v14_mamdani",
+    "fis_source": "source_materials/RobotSimulationUpdatedRulesV14.fis",
+    "fis_sha256": "989ae6b356a589d869dd4b38141da9496eecc7d6be10c060df94db57748c90dc",
+    "source_manifest": "source_materials/manifest.json",
+    "actuator_commit": "2c749366a9f94cf1b7c99bef59c6f7c88271a090",
+    "engineered_controller": "engineered_pfc_v1"
+  },
+  "plant": {
+    "dt_seconds": 0.1,
+    "speed_units": "normalized_speed_units_per_second",
+    "acceleration_units": "normalized_speed_units_per_second_squared",
+    "speed_min": 0.0,
+    "speed_max": 85.0,
+    "acceleration_min": -120.0,
+    "acceleration_max": 120.0,
+    "command_min": -85.0,
+    "command_max": 85.0,
+    "slope_min_degrees": -45.0,
+    "slope_max_degrees": 45.0,
+    "disturbance_min": -2.0,
+    "disturbance_max": 2.0,
+    "command_acceleration_gain": 6.0,
+    "acceleration_time_constant_seconds": 0.5,
+    "linear_drag_per_second": 0.02,
+    "gravity_like_acceleration": 9.81,
+    "initial_speed": 0.0,
+    "initial_acceleration": 0.0,
+    "integration_order": "semi_implicit_euler: compute_and_clip_a_next_then_compute_and_clip_v_next",
+    "equation": "a_next=clip(a+dt*((gain*u/85-a)/tau-drag*v-gravity*sin(radians(angle))+disturbance),a_min,a_max); v_next=clip(v+dt*a_next,v_min,v_max)"
+  },
+  "input_mapping": {
+    "fis_speed": "reference_speed-current_speed",
+    "fis_angle": "current_scenario_slope_degrees",
+    "fis_acceleration": "current_plant_acceleration",
+    "policy": "reject outside supplied FIS domains; use only current state and current exogenous ScenarioPoint, never future trajectory values"
+  },
+  "conditioner": {
+    "command_min": -85.0,
+    "command_max": 85.0,
+    "rate_limit_per_second": 10.0,
+    "zero_area_policy": "hold_previous_conditioned_command",
+    "initial_previous_command": 0.0
+  },
+  "representatives": {
+    "policy": "single-term R22 Mamdani centroid on the same inclusive configured universe using the parsed supplied FIS output memberships; no hand-selected singleton values",
+    "term_order": ["nHigh", "None", "pHigh", "nMedium", "pMedium", "nLow", "pLow"]
+  },
+  "baselines": {
+    "max_mu_tie_order": "supplied FIS output term order",
+    "memoryless_population": 64,
+    "memoryless_seed": 20260302,
+    "memoryless_draw_order": "term order then actuator index; one draw per term/member every proposal",
+    "memoryless_selection": "highest same-step positive fraction, first term on tie; if all zero choose first max-mu term",
+    "pid": {
+      "default_gains": {"kp": 0.0, "ki": 0.0, "kd": 0.0},
+      "future_tuning_protocol": "NOT_STARTED",
+      "derivative": "on_measurement, negative current-speed difference over dt (no setpoint kick)",
+      "anti_windup": "conditional integration: hold integral only when saturated command and error drive farther into saturation",
+      "integral_initial": 0.0
+    }
+  },
+  "engineering_rationale": "Neutral normalized plant values expose causality, saturation, slope, drag, and lag without purporting to identify a physical robot; PID defaults are zero until a future preregistered tuning protocol is authorized."
+}

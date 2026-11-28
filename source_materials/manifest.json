@@ -1,0 +1,95 @@
+{
+  "acquisition": {
+    "fis": "user_supplied_file; filename identifies v14; not assumed identical to publication",
+    "repository": "user_authorized_clone_at_pinned_commit"
+  },
+  "fis": {
+    "path": "source_materials/RobotSimulationUpdatedRulesV14.fis",
+    "provenance": "user_supplied_source_material; distinguish from published article source",
+    "sha256": "989ae6b356a589d869dd4b38141da9496eecc7d6be10c060df94db57748c90dc",
+    "size_bytes": 1541
+  },
+  "repository": {
+    "commit": "2c749366a9f94cf1b7c99bef59c6f7c88271a090",
+    "provenance": "user_authorized_clone; exact commit pin",
+    "tracked_files": [
+      {
+        "path": "source_materials/VirtualActuator/.gitattributes",
+        "sha256": "462475ee5301e77d2a54a64757d95c3f21fc3a79e92e6ec94bdfcc8b36e48964",
+        "size_bytes": 2581
+      },
+      {
+        "path": "source_materials/VirtualActuator/.gitignore",
+        "sha256": "cecdcf578be42a04a093cf13b289090a5108e0ba6413a08fd5beec9ee482cc47",
+        "size_bytes": 6585
+      },
+      {
+        "path": "source_materials/VirtualActuator/AmountCfPair.cs",
+        "sha256": "70da1aa21747dbae168ea1df5c44c195297edc5877a61921d7d461bb6e3d0296",
+        "size_bytes": 290
+      },
+      {
+        "path": "source_materials/VirtualActuator/ConverterProject/Converter.cs",
+        "sha256": "c381515aa91c15cd997185a9588097153722d9de743cac9f14f6551035844b56",
+        "size_bytes": 2362
+      },
+      {
+        "path": "source_materials/VirtualActuator/ConverterProject/ConverterProject.csproj",
+        "sha256": "00bc28c540ad10ab2f879a949a6b98be492845def617aded10dca4a8d52b2c84",
+        "size_bytes": 252
+      },
+      {
+        "path": "source_materials/VirtualActuator/ConverterProject/Program.cs",
+        "sha256": "550a40f82567b3c8e7832dc01883fd9c8ccf2e83f23ed8d073940b9badb0fd43",
+        "size_bytes": 863
+      },
+      {
+        "path": "source_materials/VirtualActuator/ElementaryActuator.cs",
+        "sha256": "70c75057964f9446d9cbce1dd7de315cf4c712ef53ec3f58b785bc0f945c21e6",
+        "size_bytes": 3979
+      },
+      {
+        "path": "source_materials/VirtualActuator/ExpResults/Exp1.txt",
+        "sha256": "05309dd80b8bc09d2c835166acafd81848ac5d2be4f964885111c49234ff32a8",
+        "size_bytes": 8294
+      },
+      {
+        "path": "source_materials/VirtualActuator/Experiments/ExperimentsSets.cs",
+        "sha256": "fdd64e4ccee918bbddba971986d375528630d66d464c79e960697a4c8e1da737",
+        "size_bytes": 6931
+      },
+      {
+        "path": "source_materials/VirtualActuator/GraphImage/ElementaryActuator.jpg",
+        "sha256": "fbdaa2da1ec05c6ae1a37c6bb93e95b2c8d27b1c750f9771e5c6b7ff84b9e391",
+        "size_bytes": 37842
+      },
+      {
+        "path": "source_materials/VirtualActuator/Program.cs",
+        "sha256": "c692996b807ccc4e6316a3162fc65917a24d860ae00411f9ce98c24ef4985eea",
+        "size_bytes": 13668
+      },
+      {
+        "path": "source_materials/VirtualActuator/Roulette.cs",
+        "sha256": "ceceb994046bbc89268b4b8cdda2d232f689cde477e564a83b5f26c05cd7357b",
+        "size_bytes": 4129
+      },
+      {
+        "path": "source_materials/VirtualActuator/VirtualActuator.cs",
+        "sha256": "ca3364fd58d89fa2e2fd37d3fe52f32692516f9acb2e516caf59131c1eb36e9d",
+        "size_bytes": 6978
+      },
+      {
+        "path": "source_materials/VirtualActuator/VirtualActuator.csproj",
+        "sha256": "0d9f4a6c7247556cce3372da0c1d1422f0e298b78a31651838ea5029743822e5",
+        "size_bytes": 383
+      },
+      {
+        "path": "source_materials/VirtualActuator/VirtualActuator.sln",
+        "sha256": "9878f2adcc6adfe37f5b05fe1419e2955ba1b7c7a705022e7d88ec4840b80479",
+        "size_bytes": 1642
+      }
+    ],
+    "url": "https://github.com/RomanKuzmenko777/VirtualActuator.git"
+  },
+  "schema": "source-material-manifest-v1"
+}

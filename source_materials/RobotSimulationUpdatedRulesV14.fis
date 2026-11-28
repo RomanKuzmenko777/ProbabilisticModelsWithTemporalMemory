@@ -1,0 +1,70 @@
+[System]
+Name='RobotSimulationUpdatedRulesV14'
+Type='mamdani'
+Version=2.0
+NumInputs=3
+NumOutputs=1
+NumRules=8
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='Speed'
+Range=[-85 85]
+NumMFs=7
+MF1='None':'trimf',[-6 0 6]
+MF2='pLow':'trapmf',[0 5 13 20]
+MF3='pMedium':'trapmf',[11 23 43 50]
+MF4='pHigh':'trapmf',[39 50 85 85]
+MF5='nLow':'trapmf',[-20 -13 -5 0]
+MF6='nMedium':'trapmf',[-50 -43 -23 -11]
+MF7='nHigh':'trapmf',[-85 -85 -50 -39]
+
+[Input2]
+Name='Angle'
+Range=[-45 45]
+NumMFs=7
+MF1='nHigh':'trapmf',[-45 -45 -25 -17]
+MF2='None':'trimf',[-3.5 0 3.5]
+MF3='pHigh':'trapmf',[17 25 45 45]
+MF4='pLow':'trapmf',[0 4 8 12]
+MF5='pMedium':'trapmf',[8 12 18 21]
+MF6='nLow':'trapmf',[-12 -8 -4 0]
+MF7='nMedium':'trapmf',[-21 -18 -12 -8]
+
+[Input3]
+Name='Acceleration'
+Range=[-120 120]
+NumMFs=7
+MF1='nHigh':'trapmf',[-120 -120 -66 -44]
+MF2='None':'trimf',[-8 0 8]
+MF3='pHigh':'trapmf',[44 66 120 120]
+MF4='pMedium':'trapmf',[20 32 48 56]
+MF5='pLow':'trapmf',[0 10 20 32]
+MF6='nMedium':'trapmf',[-56 -48 -32 -20]
+MF7='nLow':'trapmf',[-32 -20 -10 0]
+
+[Output1]
+Name='Output_Speed'
+Range=[-85 85]
+NumMFs=7
+MF1='nHigh':'trapmf',[-85 -85 -50 -39]
+MF2='None':'trimf',[-6 0 6]
+MF3='pHigh':'trapmf',[39 50 85 85]
+MF4='nMedium':'trapmf',[-50 -43 -23 -11]
+MF5='pMedium':'trapmf',[11 23 43 50]
+MF6='nLow':'trapmf',[-20 -13 -5 0]
+MF7='pLow':'trapmf',[0 5 13 20]
+
+[Rules]
+0 2 2, 3 (1) : 1
+4 6 5, 5 (1) : 1
+0 6 2, 5 (1) : 1
+3 7 5, 7 (1) : 1
+0 1 4, 2 (1) : 1
+1 1 2, 6 (1) : 1
+0 1 5, 7 (1) : 1
+2 1 4, 5 (1) : 1

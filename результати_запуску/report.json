@@ -1,0 +1,26 @@
+{
+  "config": {
+    "ticks": 600,
+    "period_s": 0.1,
+    "target": 0.65,
+    "initial_level": 0.4,
+    "seed": 2026102901,
+    "sensor_noise_std": 0.003,
+    "quantization_bits": 12,
+    "delay_ticks": 2,
+    "rate_alpha": 0.7,
+    "error_scale": 0.65,
+    "rate_scale": 0.8,
+    "input_clip": [
+      -1.0,
+      1.0
+    ]
+  },
+  "records": 600,
+  "one_transition_per_tick": true,
+  "max_mass_error": 1.7763568394002505e-15,
+  "max_decode_error": 0.00012155745489079994,
+  "delay_mapping_correct": true,
+  "trace_sha256": "63fdcf2b92ffa0e36f7a05f1251effbd4a850c473b127f3c45e0ac48f33b847d",
+  "hardware": false
+}
